@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Note Card</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ed6060;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        main {
+            background: white;
+            padding: 30px;
+            width: 70%;
+            border-radius: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: Cascadia Code;
+        }
+
+        input {
+            width: 300px;
+            height: 40px;
+            border: 2px solid rgb(139, 139, 153);
+            border-radius: 40px;
+            padding: 5px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: black;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        ul {
+            list-style: none;
+            padding: 20px;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            position: relative;
+            background-color: #736d6d;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s ease;
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            background-color: black;
+        }
+
+        /* Delete button hidden by default */
+        .deleteBtn {
+            position: absolute;
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.3s ease;
+        }
+
+        /* Show delete button when hovering card */
+        .card:hover .deleteBtn {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+    <section>
+        <h1>Smart Note</h1>
+        <hr><br>
+        <input type="text" id="input" placeholder="Enter your note">
+        <button id="btn">Add</button>
+    </section>
+
+    <section>
+        <ul id="noteList"></ul>
+    </section>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        let input = document.getElementById("input");
+        let button = document.getElementById("btn");
+        let list = document.getElementById("noteList");
+
+        function addNote() {
+            let userText = input.value.trim();
+
+            if (userText === "") {
+                alert("Please enter something");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.className = "card";
+
+            let textSpan = document.createElement("span");
+            textSpan.textContent = userText;
+
+            let delBtn = document.createElement("button");
+            delBtn.textContent = "Delete";
+            delBtn.className = "deleteBtn";
+
+            delBtn.addEventListener("click", function () {
+                li.remove();
+            });
+
+            li.appendChild(textSpan);
+            li.appendChild(delBtn);
+            list.appendChild(li);
+
+            input.value = "";
+        }
+
+        button.addEventListener("click", addNote);
+
+        input.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                addNote();
+            }
+        });
+
+    });
+</script>
+
+</body>
+</html>
